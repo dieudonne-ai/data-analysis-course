@@ -363,3 +363,16 @@ git diff main@{1.week.ago} main --stat            # what changed on your main in
 git commit --date='2026-11-27 18:00' -m "..."     # set the author date of a new commit
 ```
 Rebase, cherry-pick and `--amend` keep the author date but set a new committer date, so the two can differ. `ref@{date}` reads your reflog (local, ~90 days); for "the project as of a date" use `rev-list --before`. Commit dates come from the committer's clock – fine for analysis, not proof. Time-to-merge is a survival duration where open branches are censored: see module 30 and `30-survival-analysis/diagrams/git_time_travel.pdf`.
+
+## Configuration layers: --show-origin, includeIf and -c
+```bash
+git config --list --show-origin --show-scope   # every setting + the file and scope it comes from
+git config --show-origin user.email            # which file sets this key?
+git config user.email                          # the value that wins here
+git config --local user.email me@work.example  # write to .git/config (this repository only)
+git config --global init.defaultBranch main    # write to ~/.gitconfig (all your repositories)
+git config --global --edit                     # edit ~/.gitconfig
+git config --unset --local core.pager          # remove a key from one layer
+git -c core.pager=cat log -3                   # one-off override for a single command
+```
+Order, weakest to strongest: built-in defaults → `--system` → `--global` → `--local` → `-c`. A conditional include switches identity per folder: `[includeIf "gitdir:~/work/"]` with `path = ~/.gitconfig-work`. `.git/config` is not versioned, so teammates never receive it; keep secrets out of config files. See module 31 and `31-bayesian-ab-testing/diagrams/git_config_layers.pdf`.
