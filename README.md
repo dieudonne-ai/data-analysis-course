@@ -38,6 +38,7 @@ New lessons are added regularly, one commit per lesson.
 | 29 | [Price Elasticity & Demand Analysis (bonus)](29-price-elasticity/README.md) | done |
 | 30 | [Survival Analysis: Time Until Churn (bonus)](30-survival-analysis/README.md) | done |
 | 31 | [Bayesian A/B Testing (bonus)](31-bayesian-ab-testing/README.md) | done |
+| 32 | [Funnel & Conversion Analysis (bonus)](32-funnel-analysis/README.md) | done |
 
 ## Setup
 

@@ -376,3 +376,14 @@ git config --unset --local core.pager          # remove a key from one layer
 git -c core.pager=cat log -3                   # one-off override for a single command
 ```
 Order, weakest to strongest: built-in defaults → `--system` → `--global` → `--local` → `-c`. A conditional include switches identity per folder: `[includeIf "gitdir:~/work/"]` with `path = ~/.gitconfig-work`. `.git/config` is not versioned, so teammates never receive it; keep secrets out of config files. See module 31 and `31-bayesian-ab-testing/diagrams/git_config_layers.pdf`.
+
+## The funnel of a commit: --contains, --is-ancestor and --ancestry-path
+```bash
+git branch -a --contains <sha>                 # every branch (local + remote) that includes the commit
+git tag --contains <sha>                       # releases that shipped it
+git log --oneline main..feature                # work on feature not yet in main
+git merge-base --is-ancestor <sha> main && echo merged   # exit code 0 = in main, 1 = not
+git branch --no-merged main                    # branches that never reached main
+git log --ancestry-path <sha>..main --merges --oneline   # merge commits that carried <sha> into main
+```
+Committed → pushed → pull request → merged → released is a funnel; these commands tell you where a commit stopped. See module 32 and `32-funnel-analysis/diagrams/git_commit_funnel.pdf`.
